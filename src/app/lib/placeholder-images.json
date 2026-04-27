@@ -2,26 +2,26 @@
   "placeholderImages": [
     {
       "id": "books",
-      "description": "Legal books on a shelf",
-      "imageUrl": "https://picsum.photos/seed/law1/600/400",
+      "description": "Legal books on a shelf in a library",
+      "imageUrl": "https://picsum.photos/seed/law-library/600/400",
       "imageHint": "law books"
     },
     {
       "id": "team",
-      "description": "Legal team working in an office",
-      "imageUrl": "https://picsum.photos/seed/law2/600/400",
-      "imageHint": "office team"
+      "description": "Professional legal team in an office setting",
+      "imageUrl": "https://picsum.photos/seed/law-team/600/400",
+      "imageHint": "legal team"
     },
     {
       "id": "gavel",
-      "description": "Judge's gavel on a wooden table",
-      "imageUrl": "https://picsum.photos/seed/law3/600/400",
+      "description": "Judge's gavel on a wooden sound block with law books in background",
+      "imageUrl": "https://picsum.photos/seed/law-gavel/600/400",
       "imageHint": "judge gavel"
     },
     {
       "id": "profile",
-      "description": "Yossi Ben Hamo Profile",
-      "imageUrl": "https://picsum.photos/seed/profile/100/100",
+      "description": "Professional profile photo of Yossi Ben Hamo",
+      "imageUrl": "https://picsum.photos/seed/lawyer-man/400/400",
       "imageHint": "professional man"
     }
   ]

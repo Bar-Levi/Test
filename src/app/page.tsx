@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Sidebar } from "@/components/Sidebar"
-import { Mail } from "lucide-react"
+import { Mail, ChevronRight, ChevronLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { 
   Carousel, 
@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/carousel"
 
 export default function Home() {
-  const images = [
+  const carouselImages = [
     PlaceHolderImages.find(img => img.id === "books"),
     PlaceHolderImages.find(img => img.id === "team"),
     PlaceHolderImages.find(img => img.id === "gavel"),
@@ -28,14 +28,20 @@ export default function Home() {
           {/* Main Content Area */}
           <div className="flex-1 space-y-10">
             {/* Image Carousel */}
-            <div className="relative w-full px-1 md:px-12">
-              <Carousel opts={{ align: "start", loop: true }} className="w-full">
-                <CarouselContent className="-ml-1">
-                  {images.map((img, idx) => (
-                    <CarouselItem key={idx} className="pl-1 basis-full">
-                      <div className="relative aspect-[21/9] rounded-sm overflow-hidden border border-slate-100 shadow-sm">
+            <div className="relative w-full">
+              <Carousel 
+                opts={{ 
+                  align: "start", 
+                  loop: true,
+                }} 
+                className="w-full"
+              >
+                <CarouselContent className="-ml-4">
+                  {carouselImages.map((img, idx) => (
+                    <CarouselItem key={idx} className="pl-4 basis-full md:basis-1/3">
+                      <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md border border-slate-100">
                         <Image
-                          src={img?.imageUrl || `https://picsum.photos/seed/${idx}/800/400`}
+                          src={img?.imageUrl || `https://picsum.photos/seed/${idx}/600/400`}
                           alt={img?.description || "Law office"}
                           fill
                           className="object-cover"
@@ -45,8 +51,13 @@ export default function Home() {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious className="hidden md:flex absolute -right-4 h-12 w-12 shadow-md bg-white hover:bg-slate-50 border-slate-200" />
-                <CarouselNext className="hidden md:flex absolute -left-4 h-12 w-12 shadow-md bg-white hover:bg-slate-50 border-slate-200" />
+                {/* Custom Styled Navigation Buttons */}
+                <CarouselPrevious className="absolute right-4 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 hover:bg-black/70 text-white border-none z-10 hidden md:flex items-center justify-center transition-all">
+                  <ChevronRight className="h-8 w-8" />
+                </CarouselPrevious>
+                <CarouselNext className="absolute left-4 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 hover:bg-black/70 text-white border-none z-10 hidden md:flex items-center justify-center transition-all">
+                  <ChevronLeft className="h-8 w-8" />
+                </CarouselNext>
               </Carousel>
             </div>
 
