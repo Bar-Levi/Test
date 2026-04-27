@@ -4,18 +4,14 @@
 
 @layer base {
   :root {
-    /* Brand Primary: #13396A */
-    --primary: 214 70% 25%;
+    /* Brand Primary: #1D68AD (Updated to match actual site) */
+    --primary: 209 71% 39%;
     --primary-foreground: 0 0% 100%;
-    
-    /* Brand Background: #EFF1F6 */
-    --background: 223 23% 95%;
+
+    /* Brand Background: Smooth light grey/blue */
+    --background: 220 33% 98%;
     --foreground: 222 47% 11%;
-    
-    /* Brand Accent: #19A0CC */
-    --accent: 195 78% 45%;
-    --accent-foreground: 0 0% 100%;
-    
+
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
@@ -24,12 +20,14 @@
     --secondary-foreground: 222 47% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 209 71% 39%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 214 70% 25%;
-    --radius: 0.25rem;
+    --ring: 209 71% 39%;
+    --radius: 0.5rem;
   }
 }
 
@@ -37,32 +35,45 @@
   * {
     @apply border-border;
   }
+
   body {
-    @apply font-body antialiased min-h-screen;
-    /* Professional Law Firm Gradient Background */
-    background: radial-gradient(circle at top right, #13396A 0%, #1e4d8a 40%, #EFF1F6 100%);
+    @apply font-body antialiased min-h-screen text-[#333];
+    /* Premium Modern Gradient Background */
+    background:
+      radial-gradient(circle at 0% 0%, rgba(29, 104, 173, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(29, 104, 173, 0.1) 0%, transparent 40%),
+      linear-gradient(135deg, #1d68ad 0%, #0a2d4d 100%);
     background-attachment: fixed;
   }
 }
 
 @layer utilities {
   .font-body {
-    font-family: 'Assistant', sans-serif;
+    font-family: var(--font-assistant), sans-serif;
   }
-  
+
   .main-content-card {
-    @apply bg-white rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden border border-white/50;
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
-  
-  .shadow-text {
-    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
-.accessibility-high-contrast {
-  filter: contrast(1.2) saturate(1.1);
+/* RTL Specific Overrides if needed */
+[dir="rtl"] .sidebar-icon {
+  @apply ml-3 mr-0;
 }
 
-.accessibility-large-text {
-  font-size: 115%;
+.carousel-button {
+  @apply transition-transform duration-200 active:scale-90;
 }
