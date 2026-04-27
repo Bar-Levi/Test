@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { AccessibilityIcon } from '@/components/AccessibilityIcon';
-import { Mail, Phone, MapPin, Clock } from "lucide-react"
 
 export const metadata: Metadata = {
   title: 'יוסי בן חמו - משרד עורכי דין | Yossi Ben Hamo Law Office',
@@ -62,9 +61,6 @@ export default function RootLayout({
 
             <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">
               <p>© כל הזכויות שמורות למשרד עורך דין יוסי בן חמו</p>
-              <div className="flex items-center gap-2">
-                <span>We ❤️ אתר בקליק בניית אתרים</span>
-              </div>
             </div>
           </div>
         </footer>

@@ -23,7 +23,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 214 100% 40%;
-    --radius: 0.5rem;
+    --radius: 0.25rem;
   }
 }
 
@@ -57,7 +57,7 @@
 }
 
 .main-content-card {
-  @apply bg-white rounded-md shadow-2xl overflow-hidden;
+  @apply bg-white rounded-sm shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden;
 }
 
 .shadow-text {
