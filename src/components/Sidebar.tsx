@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Search } from "lucide-react"
+import { Search, Users, UserPlus, Gavel, Link as LinkIcon, MessageSquare, Phone } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { siteContent } from "@/lib/site-content"
@@ -16,12 +16,12 @@ export function Sidebar() {
   const pathname = usePathname()
 
   const navItems = [
-    { label: "אודותינו", href: "/about" },
-    { label: "ייעוץ למעסיקים וחברות", href: "/employers" },
-    { label: "פסקי דין", href: "#" },
-    { label: "קישורים", href: "/links" },
-    { label: "מכתבי תודה", href: "/testimonials" },
-    { label: "צור קשר", href: "/contact" },
+    { label: "אודותינו", href: "/about", icon: Users },
+    { label: "ייעוץ למעסיקים וחברות", href: "/employers", icon: UserPlus },
+    { label: "פסקי דין", href: "#", icon: Gavel },
+    { label: "קישורים", href: "/links", icon: LinkIcon },
+    { label: "מכתבי תודה", href: "/testimonials", icon: MessageSquare },
+    { label: "צור קשר", href: "/contact", icon: Phone },
   ]
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -42,15 +42,15 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="w-full lg:w-72 space-y-8" dir="rtl">
+    <aside className="w-full lg:w-72 space-y-6" dir="rtl">
       {/* Search Field */}
-      <div className="space-y-2">
+      <div className="relative">
         <form onSubmit={handleSearch} className="relative">
           <Input
             placeholder="חיפוש"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-10 text-right pr-4"
+            className="text-right pr-4 bg-slate-50 border-slate-200"
           />
           <Button
             size="icon"
@@ -58,11 +58,11 @@ export function Sidebar() {
             className="absolute left-0 top-0 h-full px-2"
             type="submit"
           >
-            <Search className="w-4 h-4 text-muted-foreground" />
+            <Search className="w-4 h-4 text-slate-400" />
           </Button>
         </form>
         {results.length > 0 && (
-          <div className="bg-white p-4 border rounded-md shadow-sm space-y-2 text-sm animate-in fade-in zoom-in duration-200">
+          <div className="absolute top-full right-0 w-full mt-2 bg-white p-4 border rounded-md shadow-xl z-50 text-sm animate-in fade-in zoom-in duration-200">
             <div className="flex justify-between items-center mb-2">
               <span className="font-bold text-primary">תוצאות חיפוש:</span>
               <button onClick={() => setResults([])} className="text-xs text-muted-foreground hover:text-primary underline">נקה</button>
@@ -77,41 +77,29 @@ export function Sidebar() {
         )}
       </div>
 
-      {/* Vertical Nav */}
-      <nav className="flex flex-col gap-2">
-        {navItems.map((item) => (
-          <Link key={item.label} href={item.href}>
-            <Button
-              variant={pathname === item.href ? "default" : "secondary"}
-              className={`w-full justify-between text-right px-4 h-12 text-md transition-all ${
-                pathname === item.href ? "bg-primary text-white" : "bg-primary text-white hover:bg-accent"
-              }`}
-            >
-              <span>{item.label}</span>
-              <div className="w-2 h-2 bg-white/20 rounded-full" />
-            </Button>
-          </Link>
-        ))}
+      {/* Vertical Nav Buttons - Styled as blue block buttons from Screenshot */}
+      <nav className="flex flex-col gap-3">
+        {navItems.map((item) => {
+          const Icon = item.icon
+          return (
+            <Link key={item.label} href={item.href}>
+              <Button
+                variant="default"
+                className={`w-full justify-start text-right px-4 h-12 text-md font-bold transition-all shadow-sm ${
+                  pathname === item.href 
+                    ? "bg-primary text-white scale-[1.02]" 
+                    : "bg-primary/90 text-white hover:bg-primary"
+                }`}
+              >
+                <Icon className="w-5 h-5 ml-3" />
+                <span>{item.label}</span>
+              </Button>
+            </Link>
+          )
+        })}
       </nav>
 
-      {/* Recent Articles */}
-      <section className="space-y-4">
-        <h3 className="text-primary font-bold text-lg border-b border-primary/20 pb-2">מאמרים חדשים</h3>
-        <ul className="space-y-2">
-          <li className="flex items-center gap-2 group cursor-pointer">
-            <div className="w-2 h-2 bg-black shrink-0" />
-            <span className="text-md group-hover:text-primary transition-colors">מגמה חדשה</span>
-          </li>
-        </ul>
-      </section>
-
-      {/* Consultation Info */}
-      <section className="space-y-4">
-        <h3 className="text-primary font-bold text-lg border-b border-primary/20 pb-2">פגישות ייעוץ</h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          פגישות הייעוץ במשרד כרוכות בתשלום בהתאם לתעריפים הנהוגים במשרד.
-        </p>
-      </section>
+      {/* Recent Articles section could go here if needed */}
     </aside>
   )
 }
