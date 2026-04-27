@@ -4,25 +4,31 @@
 
 @layer base {
   :root {
-    --background: 215 100% 95%;
+    /* Brand Primary: #13396A */
+    --primary: 214 70% 25%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Brand Background: #EFF1F6 */
+    --background: 223 23% 95%;
     --foreground: 222 47% 11%;
+    
+    /* Brand Accent: #19A0CC */
+    --accent: 195 78% 45%;
+    --accent-foreground: 0 0% 100%;
+    
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 210 100% 40%;
-    --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 195 78% 45%;
-    --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 214 100% 40%;
+    --ring: 214 70% 25%;
     --radius: 0.25rem;
   }
 }
@@ -32,19 +38,24 @@
     @apply border-border;
   }
   body {
-    @apply font-body antialiased;
-    background: radial-gradient(circle at top left, #001a4d 0%, #004d99 50%, #0099cc 100%);
+    @apply font-body antialiased min-h-screen;
+    /* Professional Law Firm Gradient Background */
+    background: radial-gradient(circle at top right, #13396A 0%, #1e4d8a 40%, #EFF1F6 100%);
     background-attachment: fixed;
-    min-height: 100vh;
-  }
-  [dir="rtl"] {
-    text-align: right;
   }
 }
 
 @layer utilities {
   .font-body {
     font-family: 'Assistant', sans-serif;
+  }
+  
+  .main-content-card {
+    @apply bg-white rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden border border-white/50;
+  }
+  
+  .shadow-text {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
 }
 
@@ -53,13 +64,5 @@
 }
 
 .accessibility-large-text {
-  font-size: 110%;
-}
-
-.main-content-card {
-  @apply bg-white rounded-sm shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden;
-}
-
-.shadow-text {
-  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-size: 115%;
 }
